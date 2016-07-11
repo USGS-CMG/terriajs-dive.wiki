@@ -8,3 +8,4 @@ http://comt.sura.org/proxy_3001/#clean&https://raw.githubusercontent.com/rsignel
 
 * the USGS staging deployment is at: https://maps-staging.snafu.cr.usgs.gov/TerriaMap/CDI-Dive/  (only accessible from USGS network, source at https://my.usgs.gov/bitbucket/projects/CDI/repos/terriajs-dive/browse?at=refs%2Fheads%2Fstaging
 
+* Terria-JS milestones at https://github.com/TerriaJS/terriajs/milestones
