@@ -17,8 +17,8 @@ git clone https://my.usgs.gov/bitbucket/scm/cdi/terriajs-dive.git
 cd terriajs-dive
 git checkout staging
 npm install  
-# the install process then complained about reactjs not being up to date or something.  Conferred with Kevin
-# Ring who told me to merge TerriaMap#newui
+# the install process then complained about reactjs not being up to date or something.  
+# Conferred with Kevin Ring who told me to merge TerriaMap#newui
 
 git remote add terriamap https://github.com/TerriaJS/TerriaMap.git
 git fetch terriamap && git merge terriamap/newui
