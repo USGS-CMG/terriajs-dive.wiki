@@ -1,4 +1,4 @@
-Updating directly from terriajs/TerriaMap:
+Deploy a custom branch of terriajs/TerriaMap, here the branch `cdi`
 ```
 sudo su - usgs
 cd /home/usgs/github
