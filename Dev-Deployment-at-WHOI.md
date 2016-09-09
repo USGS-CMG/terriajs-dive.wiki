@@ -20,3 +20,22 @@ npm install
 gulp
 npm start
 ```
+
+Updating directly from terriajs/TerriaMap:
+```
+sudo su - usgs
+cd /home/usgs/github
+git clone https://github.com/TerriaJS/TerriaMap.git
+cd TerriaMap
+git checkout cdi
+rm -rf node_modules/terriajs
+vi package.json
+# verified the line in package.json for terriajs set to the selectWmsStyles branch
+#      "terriajs": "git://github.com/TerriaJS/terriajs.git#selectWmsStyles"
+npm install
+gulp
+cd ../terriajs-dive
+npm stop
+cd ../TerriaMap
+npm start
+```
