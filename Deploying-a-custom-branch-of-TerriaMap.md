@@ -1,3 +1,19 @@
+Updating:
+```
+ssh gamone.whoi.edu
+sudo -u usgs
+cd /home/usgs/github/TerriaMap
+# edit package.json to use master branch for terriajs
+npm stop
+killall node
+npm install 
+gulp sync-terriajs-dependencies
+rm -rf node_modules
+npm install 
+gulp
+npm run
+```
+
 Deploy a custom branch of terriajs/TerriaMap, here the branch `cdi`
 ```
 sudo su - usgs
