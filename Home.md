@@ -6,7 +6,14 @@ Welcome to the terriajs-dive wiki!
 * Use #clean on Terria for removing default catalog, like this:
 http://comt.sura.org/proxy_3001/#clean&https://raw.githubusercontent.com/rsignell-usgs/ehzrap/master/testing/bird_migration.json
 
-## link
+* To avoid the default behavior of automatically animating time-dependent layers, edit `<TerriaMap>/wwwroot/config.json` and add this line within the `parameters` group: `autoPlay: false,`
+
+* To avoid the initial splash screen disclaimer, edit `<TerriaMap>/wwwroot/config.json` and comment out or remove the `globalDisclaimer` section.
+
+* I like to have all the catalog .json files publically accessible on github to serve as examples, and also to allow configuration and contributions from others without making any changes on the server.  The URL to the raw json can be then just appended to the TerriaJS endpoint following a `#` sign.  So for the bird_migration json here: http://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/bird_migration.json, we click the "raw" button and append that URL like this:  http://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/bird_migration.json
+
+
+## links
 * the USGS staging deployment is at: https://maps-staging.snafu.cr.usgs.gov/TerriaMap/CDI-Dive/  (only accessible from USGS network, source at https://my.usgs.gov/bitbucket/projects/CDI/repos/terriajs-dive/browse?at=refs%2Fheads%2Fstaging
 
 * Terria-JS milestones at https://github.com/TerriaJS/terriajs/milestones.  Here are the [USGS CDI versions 1 Milestone issues](https://github.com/TerriaJS/terriajs/milestone/17?closed=1) that were closed as part of this project
