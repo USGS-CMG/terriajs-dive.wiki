@@ -10,7 +10,7 @@ http://comt.sura.org/proxy_3001/#clean&https://raw.githubusercontent.com/rsignel
 
 * To avoid the initial splash screen disclaimer, edit `<TerriaMap>/wwwroot/config.json` and comment out or remove the `globalDisclaimer` section.
 
-* I like to have all the catalog .json files publically accessible on github to serve as examples, and also to allow configuration and contributions from others without making any changes on the server.  The URL to the raw json can be then just appended to the TerriaJS endpoint following a `#` sign.  So for the bird_migration json here: http://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/bird_migration.json, we click the "raw" button and append that URL like this:  http://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/bird_migration.json
+* I like to have all the catalog JSON files publically accessible on github to serve as examples, and also to allow configuration and contributions from others without making any changes on the server.  The URL to the raw json can be then just appended to the TerriaJS endpoint following a `#` sign.  So for the bird_migration json here: https://github.com/USGS-CMG/terriajs-dive/blob/master/examples/bird_migration.json, we click the "raw" button and append that URL to the TerriaJS endpoint like this:  http://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/bird_migration.json
 
 
 ## links
