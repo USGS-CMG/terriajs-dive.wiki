@@ -15,6 +15,43 @@ http://comt.sura.org/proxy_3001/#clean&https://raw.githubusercontent.com/rsignel
 * A handy trick for defeating the (rather aggressive) caching is to include the proxy in the URL. So instead of this:
 http://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/sciwms_vs_ncwms2.json, use this: http://gamone.whoi.edu/terriajs/#proxy/_60s/https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/sciwms_vs_ncwms2.json
 
+* "clean" and "proxy" can be combined like this:
+http://gamone.whoi.edu/terriajs/#clean&proxy/_60s/https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/csw.json
+
+* if a server that you want to access data from is not CORS compliant, you can add the domain to the whitelist in the `<TerriaMap>/devserverconfig.json` file, like this:
+```
+{
+    "port": 3001,
+
+    "allowProxyFor" : [
+        "nicta.com.au",
+        "gov.au",
+        "csiro.au",
+        "arcgis.com",
+        "argo.jcommops.org",
+        "www.abc.net.au",
+        "geoserver.aurin.org.au",
+        "mapsengine.google.com",
+        "s3-ap-southeast-2.amazonaws.com",
+        "adelaidecitycouncil.com",
+        "www.dptiapps.com.au",
+        "geoserver-123.aodn.org.au",
+        "geoserver.imos.org.au",
+        "nci.org.au",
+        "static.nationalmap.nicta.com.au",
+        "githubusercontent.com",
+        "gov",
+        "org",
+        "edu",
+        "us",
+        "ingv.it",
+        "gov.uk",
+        "gov.nz"
+    ]
+}
+```
+
+
 
 ## links
 * the USGS staging deployment is at: https://maps-staging.snafu.cr.usgs.gov/TerriaMap/CDI-Dive/  (only accessible from USGS network, source at https://my.usgs.gov/bitbucket/projects/CDI/repos/terriajs-dive/browse?at=refs%2Fheads%2Fstaging
