@@ -52,7 +52,7 @@ http://gamone.whoi.edu/terriajs/#clean&proxy/_60s/https://raw.githubusercontent.
 }
 ```
 
-* I want my share URL to point to a gist that contains the JSON, so that I don't have to worry about stuffing all the config in a very long URL.  You can configure this by adding some lines to the end of `<TerriaMap>/devserverconfig.json` file, like this:
+* I want my share URL to point to a gist that contains the JSON, so that I don't have to worry about stuffing all the config in a very long URL.  You can configure this by adding some lines to the end of `<TerriaMap>/devserverconfig.json` file, like this (for the `accessToken` I used a github personal access token with scope to create gist):
 ```     ...
         "gov.uk",
         "gov.nz"
