@@ -4,16 +4,17 @@ Welcome to the terriajs-dive wiki!
 
 ## tips
 * Use #clean on Terria for removing default catalog, like this:
-http://comt.sura.org/proxy_3001/#clean&https://raw.githubusercontent.com/rsignell-usgs/ehzrap/master/testing/bird_migration.json
+https://comt.sura.org/proxy_3001/#clean&https://raw.githubusercontent.com/rsignell-usgs/ehzrap/master/testing/bird_migration.json
 
 * To avoid the default behavior of automatically animating time-dependent layers, edit `<TerriaMap>/wwwroot/config.json` and add this line within the `parameters` group: `autoPlay: false,`
 
 * To avoid the initial splash screen disclaimer, edit `<TerriaMap>/wwwroot/config.json` and comment out or remove the `globalDisclaimer` section.
 
-* I like to have all the catalog JSON files publically accessible on github to serve as examples, and also to allow configuration and contributions from others without making any changes on the server.  The URL to the raw json can be then just appended to the TerriaJS endpoint following a `#` sign.  So for the bird_migration json here: https://github.com/USGS-CMG/terriajs-dive/blob/master/examples/bird_migration.json, we click the "raw" button and append that URL to the TerriaJS endpoint like this:  http://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/bird_migration.json
+* I like to have all the catalog JSON files publically accessible on github to serve as examples, and also to allow configuration and contributions from others without making any changes on the server.  The URL to the raw json can be then just appended to the TerriaJS endpoint following a `#` sign.  So for the bird_migration json here: https://github.com/USGS-CMG/terriajs-dive/blob/master/examples/bird_migration.json, we click the "raw" button and append that URL to the TerriaJS endpoint like this:  https://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/bird_migration.json
 
 * A handy trick for defeating the (rather aggressive) caching is to include the proxy in the URL. So instead of this:
-http://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/sciwms_vs_ncwms2.json, use this: http://gamone.whoi.edu/terriajs/#proxy/_60s/https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/sciwms_vs_ncwms2.json
+https://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/sciwms_vs_ncwms2.json, use this: https://gamone.whoi.edu/terriajs/#proxy/_60s/https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/sciwms_vs_ncwms2.json
+What this is doing is explicitly setting the cache time to live (TTL).  So in this case the response will be cached for 60 seconds.  Walid units can be found here: https://github.com/TerriaJS/terriajs-server/blob/master/lib/controllers/proxy.js#L13.  The cache duration will be honored by both the varnish caching web server (if you're using it) and by the end user's web browser. 
 
 * "clean" and "proxy" can be combined like this:
 http://gamone.whoi.edu/terriajs/#clean&proxy/_60s/https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/csw.json
@@ -51,7 +52,20 @@ http://gamone.whoi.edu/terriajs/#clean&proxy/_60s/https://raw.githubusercontent.
 }
 ```
 
-
+* I want my share URL to point to a gist that contains the JSON, so that I don't have to worry about stuffing all the config in a very long URL.  You can configure this by adding some lines to the end of `<TerriaMap>/devserverconfig.json` file, like this:
+```     ...
+        "gov.uk",
+        "gov.nz"
+    ],
+shareUrlPrefixes: {
+        "g": {
+            service: "gist",
+            accessToken: "b6d26a2358xxxxxxxxxxxx0dd028064ad6f2a622"
+        }
+    },
+newShareUrlPrefix: "g"
+}
+```
 
 ## links
 * the USGS staging deployment is at: https://maps-staging.snafu.cr.usgs.gov/TerriaMap/CDI-Dive/  (only accessible from USGS network, source at https://my.usgs.gov/bitbucket/projects/CDI/repos/terriajs-dive/browse?at=refs%2Fheads%2Fstaging
