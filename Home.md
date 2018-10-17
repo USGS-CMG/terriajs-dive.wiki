@@ -4,20 +4,20 @@ Welcome to the terriajs-dive wiki!
 
 ## tips
 * Use #clean on Terria for removing default catalog, like this:
-https://comt.sura.org/proxy_3001/#clean&https://raw.githubusercontent.com/rsignell-usgs/ehzrap/master/testing/bird_migration.json
+https://gamone.whoi.edu/terriamap/#clean&https://raw.githubusercontent.com/rsignell-usgs/ehzrap/master/testing/bird_migration.json
 
 * To avoid the default behavior of automatically animating time-dependent layers, edit `<TerriaMap>/wwwroot/config.json` and add this line within the `parameters` group: `autoPlay: false,`
 
 * To avoid the initial splash screen disclaimer, edit `<TerriaMap>/wwwroot/config.json` and comment out or remove the `globalDisclaimer` section.
 
-* I like to have all the catalog JSON files publically accessible on github to serve as examples, and also to allow configuration and contributions from others without making any changes on the server.  The URL to the raw json can be then just appended to the TerriaJS endpoint following a `#` sign.  So for the bird_migration json here: https://github.com/USGS-CMG/terriajs-dive/blob/master/examples/bird_migration.json, we click the "raw" button and append that URL to the TerriaJS endpoint like this:  https://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/bird_migration.json
+* I like to have all the catalog JSON files publically accessible on github to serve as examples, and also to allow configuration and contributions from others without making any changes on the server.  The URL to the raw json can be then just appended to the TerriaJS endpoint following a `#` sign.  So for the bird_migration json here: https://github.com/USGS-CMG/terriajs-dive/blob/master/examples/bird_migration.json, we click the "raw" button and append that URL to the TerriaJS endpoint like this:  https://gamone.whoi.edu/terriamap/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/bird_migration.json
 
 * A handy trick for defeating the (rather aggressive) caching is to include the proxy in the URL. So instead of this:
-https://gamone.whoi.edu/terriajs/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/sciwms_vs_ncwms2.json, use this: https://gamone.whoi.edu/terriajs/#proxy/_60s/https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/sciwms_vs_ncwms2.json
+https://gamone.whoi.edu/terriamap/#https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/sciwms_vs_ncwms2.json, use this: https://gamone.whoi.edu/terriamap/#proxy/_60s/https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/sciwms_vs_ncwms2.json
 What this is doing is explicitly setting the cache time to live (TTL).  So in this case the response will be cached for 60 seconds.  Walid units can be found here: https://github.com/TerriaJS/terriajs-server/blob/master/lib/controllers/proxy.js#L13.  The cache duration will be honored by both the varnish caching web server (if you're using it) and by the end user's web browser. 
 
 * "clean" and "proxy" can be combined like this:
-http://gamone.whoi.edu/terriajs/#clean&proxy/_60s/https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/csw.json
+http://gamone.whoi.edu/terriamap/#clean&proxy/_60s/https://raw.githubusercontent.com/USGS-CMG/terriajs-dive/master/examples/csw.json
 
 * if a server that you want to access data from is not CORS compliant, you can add the domain to the whitelist in the `<TerriaMap>/devserverconfig.json` file, like this:
 ```
